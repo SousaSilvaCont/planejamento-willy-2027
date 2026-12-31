@@ -1,6 +1,9 @@
 WAC | Planejamento tributário 2027
 Reunião com Willy · Sousa Silva Contabilidade
 
+VERSÃO ONLINE
+https://sousasilvacont.github.io/planejamento-willy-2027/
+
 ABRIR
 Descompacte a pasta inteira e abra index.html com Chrome ou Edge atualizado.
 Tudo funciona localmente. Só a consulta dos links oficiais exige internet.
@@ -14,6 +17,7 @@ Os marcadores da reunião e os valores escolhidos valem só durante a sessão e 
 
 SIMULAR
 Em Obra, altere o custo com tributos para atualizar base, IBS e CBS.
+Em Processos, veja os serviços da abertura e da contabilidade mensal.
 Em Simulação, altere a receita mensal para comparar WAC no Lucro Presumido e operadora no Simples a 3,99%.
 A tela Caixa acompanha as opções da Simulação. Restaurar simulação recupera os valores da V20.
 O plano usa comodato sem repasse em dinheiro. As referências de ISS municipal aparecem como apoio à escolha da sede.

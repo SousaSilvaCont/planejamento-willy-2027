@@ -258,3 +258,21 @@ header,footer{background:#0B2029}
  #comparativo #sales{margin:0}
  #curve text{font-size:18px}
 }
+
+@media(min-width:1000px){.section-nav{gap:1.45vw}}
+@media(min-width:1000px) and (max-width:1200px){.section-nav{gap:1.15vw}.section-nav a{font-size:12px}}
+.scope,.recurring,.steps article>div{display:flex;align-items:center}
+.scope{justify-content:space-between;border-bottom:1px solid #cba66a80;padding-bottom:.6em;font-size:1.15em}
+.scope strong,.recurring strong{color:#f0ca83;font-size:1.6em;letter-spacing:-.04em;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2.3vw;margin:3.5vh 0 4vh}
+.steps article>div{gap:.8em;font-size:.89em;color:#e2c182;font-weight:800;letter-spacing:.12em}
+.steps svg{width:2.1em;height:2.1em}
+.steps article>div:after{content:'';height:1px;flex:1;background:#6b8c935e}
+.steps h3{margin:.85em 0 .5em;font-size:1.14em}
+.steps p,.recurring p{font-size:.95em;line-height:1.55}
+.recurring{background:#12363f;border-left:3px solid #75cbb2;padding:1.15em 1.6em;gap:3vw}
+.recurring div{flex:none}
+.recurring small,.recurring strong{display:block;color:#9de8d1}
+.recurring strong{margin-top:.14em}
+@media(max-width:999px){.steps{grid-template-columns:1fr 1fr;gap:24px}}
+@media(max-width:610px){.steps{grid-template-columns:1fr}.steps h3{margin-top:.4em}.scope{font-size:.95em}.recurring{display:block;padding:1em}.recurring p{margin-top:.6em}}
