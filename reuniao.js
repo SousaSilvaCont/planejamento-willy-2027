@@ -16,11 +16,11 @@ const names=['Desenvolvimento e licenciamento de programas de computador não cu
 $('codes').innerHTML=['6203-1/00','6204-0/00','6209-1/00','6311-9/00','6319-4/00'].map((c,i)=>'<div><b>'+c+'</b>'+names[i]+'</div>').join('');
 const flows=[
  [['predio','WAC Patrimonial','Cede o uso sem cobrar aluguel'],['casa','Operadora','Define o preço e recebe 100%'],['key','Cliente','Paga à operadora e recebe a chave'],['Contrato de temporada','O cliente pode alugar a cabana por dia, semana ou mês para residência temporária de até 90 dias. A operadora registra a finalidade da estadia e o inventário dos bens.'],['Uma conta para cada empresa','A operadora paga a manutenção e todos os custos, sem repasse à WAC.']],
- [['person','Cliente','Paga a reserva'],['doc','Plataforma','Separa sua comissão'],['moeda','Hotel ou anfitrião','Recebe o repasse'],['Cadastro obrigatório no Cadastur','A operadora mantém o Cadastur ativo como agência de turismo. O hotel presta a hospedagem e recebe o valor da reserva descontada a comissão.'],['Nota fiscal e contabilidade','A Sousa Silva emite a nota da comissão em nome da operadora, faz a contabilidade e concilia os repasses. Apuramos o DAS sobre a comissão.']]
+ [['person','Viajante','Reserva e paga pelo aplicativo'],['doc','App da startup','Retém a comissão da operadora'],['moeda','Anfitrião','Recebe o saldo da reserva'],['Cadastro obrigatório no Cadastur','O anfitrião anuncia o imóvel, define o preço e aceita a reserva. A operadora mantém o Cadastur ativo para intermediar as reservas pelo aplicativo.'],['Comissão e repasse','A operadora emite a nota fiscal da comissão no próprio CNPJ e paga o DAS sobre essa receita. O saldo da reserva é repassado ao anfitrião.']]
 ];
 function route(n){
  const f=flows[n];
- $('operacao').querySelector('h2').textContent=n?'A comissão é a receita da operadora':'A diária vai para a operadora';
+ $('operacao').querySelector('h2').textContent=n?'O aplicativo ganha uma comissão por reserva':'A diária vai para a operadora';
  $('flow').classList.toggle('cabins',!n);
  $('flow').innerHTML=f.slice(0,3).map(([i,t,p])=>'<div>'+icon(i)+'<h3>'+t+'</h3><p>'+p+'</p></div>').join(icon('arrow'));
  $('accounts').innerHTML=f.slice(3).map(([t,p])=>'<div><b>'+t+'</b><p>'+p+'</p></div>').join('');
@@ -48,7 +48,7 @@ function projection(direct,op){
  text('gain',fmt(saving(12)));
  text('netLabel',delta<0?'Custo adicional no ano':'Ganho líquido no ano');
  text('return',cross?'A economia cobre os custos adicionais no '+cross+'º mês.':'Neste cenário, o retorno leva mais de 12 meses.');
- if(op+fee>=direct)text('return','A economia mensal fica abaixo da mensalidade contábil.');
+ if(op+fee>=direct)text('return','A economia mensal fica abaixo da mensalidade.');
  text('costA',fmt(direct*12));text('costB',fmt(op*12));
  const reduction=br(100*(direct-op)/direct)+'%';
  text('reduction',reduction);
@@ -68,10 +68,10 @@ function projection(direct,op){
  plot+='<path d="M465 65V131M459 71L465 65L471 71M459 125L465 131L471 125" stroke="#96f2cc" stroke-width="2.1" fill="none"/><text x="451" y="107" text-anchor="end" style="fill:#b5ffdd;font-weight:800">Economia</text>';
  $('curve').innerHTML=plot;
  $('curve').setAttribute('aria-label','Tributos em 12 meses. WAC em locação própria '+fmt(direct*12)+'. Operadora '+fmt(op*12)+'. Redução de '+reduction+'.');
- const rows=[['Receita de diárias',12*+$('sales').value,12*+$('sales').value],['Tributos',costA(12),op*12],['Abertura da empresa',0,setup],['Contabilidade · 12 × R$ 400',0,12*fee],['Saldo após esses custos',12*+$('sales').value-costA(12),12*+$('sales').value-costB(12)]];
+ const rows=[['Receita de diárias',12*+$('sales').value,12*+$('sales').value],['Tributos',costA(12),op*12],['Abertura da empresa',0,setup],['Mensalidades · 12 × R$ 400',0,12*fee],['Saldo após esses custos',12*+$('sales').value-costA(12),12*+$('sales').value-costB(12)]];
  $('cashrows').innerHTML=rows.map(([label,a,b])=>'<tr><td>'+label+'</td><td>'+fmt(a)+'</td><td>'+fmt(b)+'</td></tr>').join('');
  text('diff',fmt(Math.abs(delta)));
- text('explanation',fmt(saving(12))+' de economia tributária menos '+fmt(setup+12*fee)+' de honorários no primeiro ano.');
+ text('explanation',fmt(saving(12))+' de economia tributária menos '+fmt(setup+12*fee)+' de abertura e mensalidades no primeiro ano.');
 }
 function calculate(){
  const r=+$('sales').value,{direct,op,gap,presumido,consumo}=scenario(r);
