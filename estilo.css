@@ -174,3 +174,4 @@ header,footer{background:#0B2029}
 .monthly div:last-child,.monthly div:last-child b{color:#65e2b0;font-weight:800}
 @media(min-width:711px) and (max-width:999px){.inputs .monthly{grid-column:2;margin:0}}
 @media(max-width:710px){.monthly{margin:1em 0 0}}
+.legend span:before{display:none}.legend b{margin-left:0}#return{color:var(--gold)}#bridge{text-align:center}

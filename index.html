@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WAC · Planejamento tributário 2027 | Willy</title>
-<link rel="stylesheet" href="estilo.css?v=retorno3">
-<script defer src="reuniao.js?v=retorno3"></script>
+<link rel="stylesheet" href="estilo.css?v=ganho4">
+<script defer src="reuniao.js?v=ganho4"></script>
 </head>
 <body data-slide="inicio">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -36,9 +36,9 @@
 <h1>Cabanas da WAC<span>.</span></h1>
 <p>A WAC mantém a propriedade. A operadora recebe as diárias e assume os custos.</p>
 <div class="proposal">
-<small>Ganho estimado no primeiro ano</small>
-<strong>R$ 5.188</strong>
-<p>Com R$ 10 mil em diárias por mês, os tributos caem de R$ 1.398 para R$ 399. O ganho anual já desconta R$ 6.800 de implantação e contabilidade.</p>
+<small>Proposta de abertura da operadora</small>
+<strong>R$ 2.000</strong>
+<p>Com R$ 10 mil em diárias por mês, os tributos caem de R$ 1.398 para R$ 399. São R$ 11.988 de economia tributária em 12 meses.</p>
 <a href="#comparativo">Comparar Lucro Presumido e Simples <svg><use href="#arrow"/></svg></a>
 </div></div>
 </section>
@@ -66,7 +66,7 @@
 <button class="detail" data-open="contrato">Ver condições do contrato <svg><use href="#arrow"/></svg></button>
 </section>
 <section id="comparativo" data-name="Simulação" hidden>
-<div class="eyebrow">Simulação de 12 meses</div><h2>Quanto sobra a mais no primeiro ano</h2>
+<div class="eyebrow">Simulação de 12 meses</div><h2>Economia tributária mês a mês</h2>
 <div class="twocol sim">
 <div class="inputs"><label for="sales">Receita mensal de diárias</label><strong class="big" id="month"></strong>
 <input id="sales" type="range" min="1000" max="15000" step="500" value="10000"><div class="ends"><span>R$ 1 mil</span><span>R$ 15 mil</span></div>
@@ -74,18 +74,18 @@
 <button class="reset" data-reset="sales"><svg><use href="#reset"/></svg>Restaurar simulação</button>
 </div>
 <div class="annual">
-<div class="outcome" aria-live="polite"><div><small id="effect"></small><strong id="gain"></strong></div><div id="return"></div></div>
-<div class="legend"><span>WAC · tributos <b id="costA"></b></span><span>Operadora · DAS e honorários <b id="costB"></b></span></div>
+<div class="outcome" aria-live="polite"><div><small>Economia acumulada em 12 meses</small><strong id="gain"></strong></div></div>
+<div class="legend"><span>WAC · Tributos no ano <b id="costA"></b></span><span>Operadora · DAS no ano <b id="costB"></b></span></div>
 <svg id="curve" viewBox="0 0 600 206" role="img"></svg>
-<p id="bridge"></p>
+<p id="bridge">Meses de operação · Receita constante</p>
 </div></div>
-<div class="under"><span>Receita mensal constante · Sem créditos da obra · Comodato simulado sem tributos</span><button class="detail" data-open="memoria">Ver premissas <svg><use href="#arrow"/></svg></button></div>
+<div class="under"><span>Sem créditos da obra · Comodato simulado sem tributos</span><button class="detail" data-open="memoria">Ver premissas <svg><use href="#arrow"/></svg></button></div>
 </section>
 <section id="caixa" data-name="Caixa" hidden>
 <div class="eyebrow">Caixa das cabanas</div><h2>Da economia de impostos ao caixa</h2>
 <div class="intro"><span id="chosen"></span> <a href="#comparativo">Alterar cenário</a></div>
 <table><thead><tr><th>Primeiro ano</th><th>WAC · Presumido</th><th>Operadora · Simples</th></tr></thead><tbody id="cashrows"></tbody></table>
-<div class="summary"><div><small>Diferença no ano</small><strong id="diff"></strong></div><p id="explanation"></p></div>
+<div class="summary"><div><small id="netLabel">Ganho líquido no ano</small><strong id="diff"></strong></div><p><span id="explanation"></span> <b id="return"></b></p></div>
 <button class="detail" data-open="memoria">Conferir a conta e as condições <svg><use href="#arrow"/></svg></button>
 </section>
 <section id="atividades" data-name="Atividades" hidden>

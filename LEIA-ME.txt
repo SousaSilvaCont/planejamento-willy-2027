@@ -21,4 +21,4 @@ Em Fontes e premissas, consulte os links e as hipóteses da apresentação.
 
 RECURSOS
 Conteúdo de referência: plano WAC 2027 V20 e comparativo de sedes do estudo local de Goiás.
-O gráfico acumula tributos e honorários desde a implantação. As estimativas usam 12 meses de receita constante, sem créditos da obra. A identidade visual usa a imagem ilustrativa das cabanas e a marca da Sousa Silva. Fonte Manrope sob a licença Manrope-OFL.txt.
+O gráfico mostra apenas a economia tributária acumulada. Caixa desconta a abertura e as mensalidades. As estimativas usam 12 meses de receita constante, sem créditos da obra. A identidade visual usa a imagem ilustrativa das cabanas e a marca da Sousa Silva. Fonte Manrope sob a licença Manrope-OFL.txt.

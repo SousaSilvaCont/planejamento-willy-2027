@@ -44,30 +44,26 @@ function projection(direct,op){
  const delta=Math.round((costA(months)-costB(months))*100)/100;
  const cross=Array.from({length:months},(_,i)=>i+1).find(m=>costA(m)>=costB(m));
  const fmt=v=>money(v,Number.isInteger(Math.round(v*100)/100)?0:2);
- text('effect',delta<0?'Custo adicional no ano':delta===0?'Equilíbrio no ano':'Ganho estimado no ano');
- text('gain',fmt(Math.abs(delta)));
- $('gain').classList.toggle('loss',delta<0);
+ const saving=m=>(direct-op)*m;
+ text('gain',fmt(saving(12)));
+ text('netLabel',delta<0?'Custo adicional no ano':'Ganho líquido no ano');
  text('return',cross?'A economia cobre os custos adicionais no '+cross+'º mês.':'Neste cenário, o retorno leva mais de 12 meses.');
  if(op+fee>=direct)text('return','A economia mensal fica abaixo da mensalidade contábil.');
- text('costA',fmt(costA(12)));text('costB',fmt(costB(12)));
- $('bridge').innerHTML='<b>'+fmt((direct-op)*12)+' de economia tributária</b> menos R$ 6.800 em honorários<br>R$ 2.000 de implantação + 12 mensalidades de R$ 400.';
- const top=Math.max(costA(12),costB(12))*1.10;
- const x=m=>28+m*45.5,y=v=>165-146*v/top;
- let plot='';
+ text('costA',fmt(direct*12));text('costB',fmt(op*12));
+ const x=m=>28+m*45.5,y=m=>165-126*m/12;
+ let plot='<defs><linearGradient id="areaGain" x2="0" y2="1"><stop stop-color="#65e2b0" stop-opacity=".28"/><stop offset="1" stop-color="#65e2b0" stop-opacity=".02"/></linearGradient></defs><path d="M28 165L574 39V165Z" fill="url(#areaGain)"/><path d="M28 165L574 39" stroke="#65e2b0" stroke-width="3.6"/>';
  for(let m=0;m<=12;m++){
-   plot+='<path d="M'+x(m)+' 15V165" stroke="#ffffff19"/><text x="'+x(m)+'" y="190" text-anchor="middle">'+(m||'Início')+'</text>';
+   const label=fmt(saving(m));
+   plot+='<path d="M'+x(m)+' 35V165" stroke="#ffffff19"/><text x="'+x(m)+'" y="190" text-anchor="middle">'+(m||'Início')+'</text>';
+   plot+='<circle cx="'+x(m)+'" cy="'+y(m)+'" r="4" fill="#65e2b0"><title>'+ (m?'Mês '+m:'Início')+' · '+label+'</title></circle>';
+   if(m && m%3===0)plot+='<text x="'+x(m)+'" y="'+(y(m)-14)+'" text-anchor="'+(m===12?'end':'middle')+'" style="fill:#95f0ca">'+label+'</text>';
  }
- for(const [cost,color] of [[costA,'#ff8983'],[costB,'#65e2b0']]){
-   plot+='<path d="M28 '+y(cost(0))+'L574 '+y(cost(12))+'" fill="none" stroke="'+color+'" stroke-width="3.6"/>';
-   for(let m=0;m<=12;m++)plot+='<circle cx="'+x(m)+'" cy="'+y(cost(m))+'" r="4" fill="'+color+'"><title>'+ (m?'Mês '+m:'Início')+' · '+fmt(cost(m))+'</title></circle>';
- }
- if(cross)plot+='<path d="M'+x(cross)+' 21V165" stroke="#e9c27a" stroke-dasharray="4 4"/><text x="'+x(cross)+'" y="14" text-anchor="middle" style="fill:#e9c27a">'+cross+'º mês</text>';
  $('curve').innerHTML=plot;
- $('curve').setAttribute('aria-label','Custos acumulados em 12 meses. WAC '+fmt(costA(12))+'. Operadora com honorários '+fmt(costB(12))+'. '+$('return').textContent);
- const rows=[['Receita de diárias',12*+$('sales').value,12*+$('sales').value],['Tributos',costA(12),op*12],['Implantação',0,setup],['Contabilidade adicional',0,12*fee],['Saldo após esses custos',12*+$('sales').value-costA(12),12*+$('sales').value-costB(12)]];
+ $('curve').setAttribute('aria-label','Economia tributária acumulada de '+fmt(saving(1))+' por mês até '+fmt(saving(12))+' em 12 meses.');
+ const rows=[['Receita de diárias',12*+$('sales').value,12*+$('sales').value],['Tributos',costA(12),op*12],['Abertura da empresa',0,setup],['Contabilidade · 12 × R$ 400',0,12*fee],['Saldo após esses custos',12*+$('sales').value-costA(12),12*+$('sales').value-costB(12)]];
  $('cashrows').innerHTML=rows.map(([label,a,b])=>'<tr><td>'+label+'</td><td>'+fmt(a)+'</td><td>'+fmt(b)+'</td></tr>').join('');
- text('diff',fmt(delta));
- text('explanation','A cada mês, a diferença de tributos é de '+fmt(direct-op)+'. Após a mensalidade contábil, o efeito no caixa é de '+fmt(direct-op-fee)+' por mês. A implantação é paga uma única vez. Equipe, manutenção e outros custos operacionais ficam fora da conta.');
+ text('diff',fmt(Math.abs(delta)));
+ text('explanation',fmt(saving(12))+' de economia tributária menos '+fmt(setup+12*fee)+' de honorários no primeiro ano.');
 }
 function calculate(){
  const r=+$('sales').value,{direct,op,gap,presumido,consumo}=scenario(r);
