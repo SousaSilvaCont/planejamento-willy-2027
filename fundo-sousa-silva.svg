@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="1920" height="1080" role="img" aria-label="Textura institucional de crescimento e estrutura">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#52717B" stroke-width=".5" opacity=".18"/>
+    </pattern>
+    <linearGradient id="base" x1="0" x2="1" y1="0" y2=".8"><stop stop-color="#102B36"/><stop offset="1" stop-color="#0B2029"/></linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="#0B2029"/>
+  <path d="M0 0H523L720 540H0Z" fill="#102B36"/>
+  <path d="M460 0H960V540H699Z" fill="#0E2630"/>
+  <rect x="440" y="0" width="520" height="540" fill="url(#grid)"/>
+  <g stroke-width=".7" stroke-linejoin="round">
+    <path d="M530 358H606V456H530Z" fill="#1B414B" stroke="#49717A"/>
+    <path d="M606 358L648 335V433L606 456Z" fill="#112D37" stroke="#3A606A"/>
+    <path d="M530 358L572 335H648L606 358Z" fill="#365763" stroke="#85A2A1"/>
+    <path d="M614 295H690V456H614Z" fill="#25505A" stroke="#49717A"/>
+    <path d="M690 295L732 272V433L690 456Z" fill="#183C46" stroke="#3A606A"/>
+    <path d="M614 295L656 272H732L690 295Z" fill="#52747B" stroke="#85A2A1"/>
+    <path d="M698 232H774V456H698Z" fill="#2D626B" stroke="#49717A"/>
+    <path d="M774 232L816 209V433L774 456Z" fill="#1D4852" stroke="#3A606A"/>
+    <path d="M698 232L740 209H816L774 232Z" fill="#708985" stroke="#85A2A1"/>
+    <path d="M782 169H858V456H782Z" fill="#3A747A" stroke="#49717A"/>
+    <path d="M858 169L900 146V433L858 456Z" fill="#24545B" stroke="#3A606A"/>
+    <path d="M782 169L824 146H900L858 169Z" fill="#C6A36A" stroke="#85A2A1"/>
+    <path d="M538 358V456M622 295V456M706 232V456M790 169V456" stroke="#B7BCA9" stroke-width=".55" opacity=".28" fill="none"/>
+  </g>
+  <path d="M505 479H909" stroke="#C6A36A" stroke-width="1.2" opacity=".7"/>
+  <path d="M514 479v5m24-5v5m24-5v5m24-5v5m24-5v5m24-5v5m24-5v5m24-5v5m24-5v5m24-5v5m24-5v5m24-5v5m24-5v5m24-5v5m24-5v5m24-5v5m24-5v5" stroke="#C6A36A" stroke-width=".7" opacity=".65"/>
+  <path d="M530 344L614 281L698 218L782 155L866 92" stroke="#C6A36A" stroke-width="1.65" opacity=".8" fill="none"/>
+  <g fill="#C6A36A"><circle cx="530" cy="344" r="2.6"/><circle cx="614" cy="281" r="2.6"/><circle cx="698" cy="218" r="2.6"/><circle cx="782" cy="155" r="2.6"/><circle cx="866" cy="92" r="2.6"/></g>
+</svg>
