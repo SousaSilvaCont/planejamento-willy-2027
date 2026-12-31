@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WAC · Planejamento tributário 2027 | Willy</title>
-<link rel="stylesheet" href="estilo.css">
-<script defer src="three.global.js"></script><script defer src="grafico.js"></script><script defer src="reuniao.js"></script>
+<link rel="stylesheet" href="estilo.css?v=retorno3">
+<script defer src="reuniao.js?v=retorno3"></script>
 </head>
 <body data-slide="inicio">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -32,17 +32,18 @@
 <main>
 <section id="inicio" data-name="Início">
 <div class="hero">
-<div class="eyebrow">Cabanas em Goiás <em>/</em> 2027</div>
-<h1>Planejamento <br>tributário<span>.</span></h1>
-<p>Proposta de locação por temporada com a WAC Patrimonial e uma operadora no Simples Nacional.</p>
-<div class="metrics">
-<div><svg><use href="#predio"/></svg><div><small>Obra estimada</small><strong>R$ 900 mil</strong></div></div>
-<div><svg><use href="#moeda"/></svg><div><small>Receita mensal prevista</small><strong>R$ 10 mil</strong></div></div>
-</div>
-</div>
+<div class="eyebrow">Planejamento tributário <em>/</em> 2027</div>
+<h1>Cabanas da WAC<span>.</span></h1>
+<p>A WAC mantém a propriedade. A operadora recebe as diárias e assume os custos.</p>
+<div class="proposal">
+<small>Ganho estimado no primeiro ano</small>
+<strong>R$ 5.188</strong>
+<p>Com R$ 10 mil em diárias por mês, os tributos caem de R$ 1.398 para R$ 399. O ganho anual já desconta R$ 6.800 de implantação e contabilidade.</p>
+<a href="#comparativo">Comparar Lucro Presumido e Simples <svg><use href="#arrow"/></svg></a>
+</div></div>
 </section>
 <section id="estrutura" data-name="Estrutura" hidden>
-<div class="eyebrow">Estrutura proposta</div><h2>Quem detém o imóvel e quem opera</h2>
+<div class="eyebrow">Estrutura proposta</div><h2>A propriedade continua com a WAC</h2>
 <div class="twocol">
 <div class="split">
 <article><svg><use href="#predio"/></svg><div><small>Lucro presumido</small><h3>WAC Patrimonial</h3><p>Mantém a propriedade, contrata a obra em seu CNPJ e autoriza a locação a terceiros. Willy representa a WAC no comodato.</p></div></article>
@@ -57,21 +58,44 @@
 </div>
 <aside><b>Autonomia dos CNPJs</b> Cada empresa mantém equipe, contas, contratos, documentos fiscais e escrituração próprios. Se houver despesas compartilhadas, registrar o critério de rateio.</aside>
 </section>
-<section id="atividades" data-name="Atividades" hidden>
-<div class="eyebrow">Objeto da operadora</div><h2>Locação por temporada e reservas</h2>
-<div class="activities">
-<article><div class="idcol"><small>Principal sugerido</small><b>5590-6/99</b></div><div><h3>Outros alojamentos não especificados anteriormente</h3><p>O cliente recebe a chave e usa a cabana inteira, sem serviços durante a estadia. O aluguel residencial de curta temporada está previsto neste código. A atividade principal depende da receita predominante.</p></div></article>
-<article><div class="idcol"><small>Secundário</small><b>7990-2/00</b></div><div><h3>Serviços de reservas e outros serviços de turismo não especificados anteriormente</h3><p>Nos imóveis de terceiros, o anfitrião define o preço e aceita a reserva. A plataforma registra a comissão e concilia os repasses. A premissa é de 6% sobre a comissão na primeira faixa do Anexo III, se aplicável.</p></div></article>
-<article><div class="idcol"><small>Comparação</small><b>Hotelaria</b></div><div><h3>Hospedagem com serviços</h3><p>Com serviços de hospedagem, o DAS inclui ISS e chega a R$ 600 sobre R$ 10 mil em diárias. A locação sem ISS, se confirmada, custaria R$ 399. O plano considera apenas as diárias de locação.</p></div></article>
-</div>
-<button class="detail" data-open="tech">Ver os cinco CNAEs de tecnologia <svg><use href="#arrow"/></svg></button>
-</section>
 <section id="operacao" data-name="Operação" hidden>
-<div class="eyebrow">Contratos e recebimentos</div><h2>Como o dinheiro circula</h2>
+<div class="eyebrow">Do contrato ao pagamento</div><h2>Quem recebe as diárias</h2>
 <div class="switch" id="routes"><button aria-pressed="true">Cabanas da WAC</button><button aria-pressed="false">Reservas de terceiros</button></div>
 <div class="flow" id="flow"></div>
 <div class="columns" id="accounts"></div>
 <button class="detail" data-open="contrato">Ver condições do contrato <svg><use href="#arrow"/></svg></button>
+</section>
+<section id="comparativo" data-name="Simulação" hidden>
+<div class="eyebrow">Simulação de 12 meses</div><h2>Quanto sobra a mais no primeiro ano</h2>
+<div class="twocol sim">
+<div class="inputs"><label for="sales">Receita mensal de diárias</label><strong class="big" id="month"></strong>
+<input id="sales" type="range" min="1000" max="15000" step="500" value="10000"><div class="ends"><span>R$ 1 mil</span><span>R$ 15 mil</span></div>
+<div class="monthly"><small>Tributos por mês</small><div>WAC · Presumido · 13,98% <b id="direct"></b></div><div>Operadora · Simples · 3,99% <b id="operator"></b></div><div>Economia mensal <b id="saving"></b></div></div>
+<button class="reset" data-reset="sales"><svg><use href="#reset"/></svg>Restaurar simulação</button>
+</div>
+<div class="annual">
+<div class="outcome" aria-live="polite"><div><small id="effect"></small><strong id="gain"></strong></div><div id="return"></div></div>
+<div class="legend"><span>WAC · tributos <b id="costA"></b></span><span>Operadora · DAS e honorários <b id="costB"></b></span></div>
+<svg id="curve" viewBox="0 0 600 206" role="img"></svg>
+<p id="bridge"></p>
+</div></div>
+<div class="under"><span>Receita mensal constante · Sem créditos da obra · Comodato simulado sem tributos</span><button class="detail" data-open="memoria">Ver premissas <svg><use href="#arrow"/></svg></button></div>
+</section>
+<section id="caixa" data-name="Caixa" hidden>
+<div class="eyebrow">Caixa das cabanas</div><h2>Da economia de impostos ao caixa</h2>
+<div class="intro"><span id="chosen"></span> <a href="#comparativo">Alterar cenário</a></div>
+<table><thead><tr><th>Primeiro ano</th><th>WAC · Presumido</th><th>Operadora · Simples</th></tr></thead><tbody id="cashrows"></tbody></table>
+<div class="summary"><div><small>Diferença no ano</small><strong id="diff"></strong></div><p id="explanation"></p></div>
+<button class="detail" data-open="memoria">Conferir a conta e as condições <svg><use href="#arrow"/></svg></button>
+</section>
+<section id="atividades" data-name="Atividades" hidden>
+<div class="eyebrow">Objeto da operadora</div><h2>Locação por temporada e reservas</h2>
+<div class="activities">
+<article><div class="idcol"><small>Principal sugerido</small><b>5590-6/99</b></div><div><h3>Outros alojamentos não especificados anteriormente</h3><p>O cliente recebe a chave e usa a cabana inteira, sem serviços durante a estadia. O aluguel residencial de curta temporada está previsto neste código. A atividade principal depende da receita predominante.</p></div></article>
+<article><div class="idcol"><small>Secundário</small><b>7990-2/00</b></div><div><h3>Serviços de reservas e outros serviços de turismo não especificados anteriormente</h3><p>Aplicativo de reservas de terceiros. Verificamos o Cadastur e o cadastro municipal. A plataforma emite nota da comissão e concilia repasses. Com intermediação comprovada, simula-se 6% sobre a comissão na primeira faixa do Anexo III.</p></div></article>
+<article><div class="idcol"><small>Comparação</small><b>Hotelaria</b></div><div><h3>Hospedagem com serviços</h3><p>Com serviços de hospedagem, o DAS inclui ISS e chega a R$ 600 sobre R$ 10 mil em diárias. Na locação sem serviços, projetamos R$ 399. O plano considera apenas as diárias de locação.</p></div></article>
+</div>
+<button class="detail" data-open="tech">Ver os cinco CNAEs de tecnologia <svg><use href="#arrow"/></svg></button>
 </section>
 <section id="obra" data-name="Obra" hidden>
 <div class="eyebrow">Investimento patrimonial</div><h2>Créditos de IBS e CBS da obra</h2>
@@ -83,50 +107,27 @@
 <button class="reset" data-reset="price"><svg><use href="#reset"/></svg>Restaurar estimativa</button></div>
 <div class="stages">
 <article><svg><use href="#doc"/></svg><div><h3>Nota fiscal por medição</h3><p>A WAC confere CNPJ, obra, etapa, destaque dos tributos, medição aprovada e pagamento.</p></div></article>
-<article><svg><use href="#check"/></svg><div><h3>Créditos separados</h3><p id="taxes"></p><p>Confirmar regime regular, vínculo econômico e extinção do débito do fornecedor ou dispensa legal.</p></div></article>
-<article><svg><use href="#moeda"/></svg><div><h3>Compensação ou ressarcimento</h3><p>Usar cada crédito no próprio tributo ou solicitar o excedente. Não há compensação com ISS.</p></div></article>
+<article><svg><use href="#check"/></svg><div><h3>Créditos separados</h3><p id="taxes"></p><p>Conferimos regime regular, vínculo econômico e extinção do débito do fornecedor ou dispensa legal.</p></div></article>
+<article><svg><use href="#moeda"/></svg><div><h3>Compensação ou ressarcimento</h3><p>Compensamos cada tributo separadamente ou pedimos o ressarcimento do saldo. Não há compensação com ISS.</p></div></article>
 <button class="detail" data-open="medicao">Ver cálculo e prazo de uso <svg><use href="#arrow"/></svg></button>
 </div></div>
 </section>
-<section id="comparativo" data-name="Comparativo" hidden>
-<div class="eyebrow">Simulação mensal</div><h2>Locação direta ou pela operadora</h2>
-<div class="twocol sim">
-<div class="inputs"><label for="sales">Receita mensal de diárias</label><strong class="big" id="month"></strong>
-<input id="sales" type="range" min="1000" max="15000" step="500" value="10000"><div class="ends"><span>R$ 1 mil</span><span>R$ 15 mil</span></div>
-<label id="rateTitle">DAS da operadora</label>
-<div class="switch" id="rates" role="group" aria-labelledby="rateTitle"><button aria-pressed="true">3,99%</button><button aria-pressed="false">6%</button></div>
-<p id="rateNote"></p>
-<button class="reset" data-reset="sales"><svg><use href="#reset"/></svg>Restaurar simulação</button>
-</div>
-<div class="chartArea"><div class="amounts"><div><small>Locação direta</small><strong id="direct"></strong></div><div><small>Com operadora</small><strong id="operator"></strong></div></div>
-<div id="stage"><div class="fallback"><div></div><div></div></div></div>
-<div class="savings" aria-live="polite"><div><small>Economia mensal estimada</small><strong id="saving"></strong></div><div id="less"></div></div>
-</div></div>
-<div class="under"><span>Antes dos créditos da obra. Comodato com custo tributário simulado em R$ 0.</span><button class="detail" data-open="memoria">Ver premissas <svg><use href="#arrow"/></svg></button></div>
-</section>
-<section id="caixa" data-name="Caixa" hidden>
-<div class="eyebrow">Resultado da simulação</div><h2>Quanto resta depois dos tributos</h2>
-<div class="intro">Receita de diárias e alíquota escolhidas no comparativo. <a href="#comparativo">Alterar cenário</a></div>
-<table><thead><tr><th>Por mês</th><th>WAC diretamente</th><th>Com a operadora</th></tr></thead><tbody id="cashrows"></tbody></table>
-<div class="summary"><div><small>Diferença mensal</small><strong id="diff"></strong></div><p id="explanation"></p></div>
-<button class="detail" data-open="memoria">Conferir a conta e as condições <svg><use href="#arrow"/></svg></button>
-</section>
 <section id="sede" data-name="Sede e ISS" hidden>
 <div class="eyebrow">Estabelecimento em Goiás</div><h2>Pirenópolis ou Anápolis</h2>
-<p class="intro">A sede deve refletir onde a equipe trabalha e decide. Para cada serviço, confirmar o estabelecimento prestador e as regras de emissão fiscal.</p>
-<div class="cities grid2"><article><svg><use href="#map"/></svg><h3>Pirenópolis</h3><p>Considerar se a equipe concentra no local o atendimento e a gestão das cabanas. Verificar o endereço, a viabilidade municipal e o cadastro fiscal.</p><p>Solicitar a tabela vigente e a classificação das reservas. Falta confirmar a alíquota local. O cálculo não inclui incentivo municipal.</p></article>
-<article><svg><use href="#map"/></svg><h3>Anápolis</h3><p>Considerar se a administração e a plataforma funcionam de fato na cidade. A tabela municipal distingue duas formas de intermediação.</p><p><b>2% · Item 9.02</b> Agenciamento de hospedagem.<br><b>3% · Item 10.05</b> Intermediação de imóveis.</p><p class="fine">Referências municipais fora do DAS, conforme o serviço prestado. Conferir a vigência na abertura.</p></article></div>
-<aside><b>Efeito na decisão</b> Não há redução automática de 4%. Na primeira faixa do Anexo III, retirar o ISS, se permitido, reduz o DAS em 2,01 pontos. Compare os custos de equipe, licenças e deslocamento.</aside>
+<p class="intro">A sede deve refletir onde a equipe trabalha e decide. Para cada serviço, verificamos o estabelecimento prestador e as regras de emissão fiscal.</p>
+<div class="cities grid2"><article><svg><use href="#map"/></svg><h3>Pirenópolis</h3><p>Faz sentido se a equipe concentra no local o atendimento e a gestão das cabanas. Conferimos o endereço, a viabilidade municipal e o cadastro fiscal.</p><p>Consultamos a prefeitura sobre a classificação das reservas e a alíquota vigente. O cálculo não inclui incentivo municipal.</p></article>
+<article><svg><use href="#map"/></svg><h3>Anápolis</h3><p>Faz sentido se a administração e a plataforma funcionam de fato na cidade. A tabela municipal distingue duas formas de intermediação.</p><p><b>2% · Item 9.02</b> Agenciamento de hospedagem.<br><b>3% · Item 10.05</b> Intermediação de imóveis.</p><p class="fine">Referências municipais fora do DAS, conforme o serviço prestado. Conferimos a tabela na abertura.</p></article></div>
+<aside><b>Efeito na decisão</b> A economia projetada vem da locação sem serviços. Para escolher a sede, comparamos os custos de equipe, licenças e deslocamento.</aside>
 </section>
 <section id="decisoes" data-name="Decisões" hidden>
-<div class="eyebrow">Reunião com Willy</div><h2>Decisões antes da abertura</h2>
-<p class="intro">A proposta é separar a propriedade das cabanas da operação de temporada. Marque os pontos já definidos na reunião.</p>
+<div class="eyebrow">Reunião com Willy</div><h2>Como acompanhamos a operação</h2>
+<p class="intro">Todo mês, conciliamos reservas e notas, separamos as receitas e conferimos o DAS. Antes de incluir serviços, mudar contratos ou assumir uma reforma, fale conosco.</p>
 <div class="todo">
-<label><input type="checkbox"><span><b>Sociedade e gestão</b>Conferir regime de bens, composição da holding, poderes de administração, receitas vinculadas e matérias com quórum de 95%.</span></label>
-<label><input type="checkbox"><span><b>Contrato e manutenção</b>Documentar o uso por terceiros, levantar os encargos estruturais e comparar as condições da cessão com as de mercado.</span></label>
-<label><input type="checkbox"><span><b>Obra e documentos fiscais</b>Obter orçamento por etapa, confirmar o regime dos fornecedores e conferir a titularidade das notas e dos créditos.</span></label>
-<label><input type="checkbox"><span><b>Receita e Simples Nacional</b>Confirmar o CNAE, o Anexo III e a exclusão do ISS. Verificar se a operação se sustenta com DAS de 6%.</span></label>
-<label><input type="checkbox"><span><b>Sede e reservas</b>Confirmar onde a equipe atuará, quais serviços o aplicativo venderá e quem será responsável por cada cobrança e repasse.</span></label>
+<label><input type="checkbox"><span><b>Sociedade e gestão</b>Conferimos regime de bens, composição da holding, poderes de administração, receitas vinculadas e matérias com quórum de 95%.</span></label>
+<label><input type="checkbox"><span><b>Contrato e manutenção</b>Registramos o uso por terceiros, mapeamos os encargos estruturais e comparamos as condições da cessão com as de mercado.</span></label>
+<label><input type="checkbox"><span><b>Obra e documentos fiscais</b>Analisamos o orçamento por etapa, o regime dos fornecedores e a titularidade das notas e dos créditos.</span></label>
+<label><input type="checkbox"><span><b>Receita e Simples Nacional</b>Acompanhamos a receita acumulada e separamos as diárias sem serviços das comissões ao apurar o DAS.</span></label>
+<label><input type="checkbox"><span><b>Sede e reservas</b>Definimos com você onde a equipe atuará, quais serviços o aplicativo venderá e quem será responsável por cada cobrança e repasse.</span></label>
 </div>
 <div class="under"><span id="done" aria-live="polite"></span><button class="detail" data-open="fontes">Consultar fontes e premissas <svg><use href="#arrow"/></svg></button></div>
 </section>
@@ -140,28 +141,28 @@
 <dialog id="socios"><div class="eyebrow">Contrato social</div><h2>Matérias reservadas</h2>
 <h3>Capital e controle</h3><p>Alteração do contrato ou do quórum, aumento e redução de capital, entrada ou saída de sócios, mudança de administração, reorganização e dissolução.</p>
 <h3>Patrimônio e risco</h3><p>Venda de ativos relevantes, concessão de garantias e dívidas acima da alçada que os sócios definirem. Incluir direito de preferência, acesso às contas e registro escrito das decisões.</p>
-<h3>Conferência societária</h3><p>Verificar regime de bens, impedimentos de voto e hipóteses de justa causa. Examinar os vínculos de administração de Willy e o limite de receita global do Simples.</p>
-<p>O veto estratégico e a autonomia formal precisam corresponder à prática. Avaliar direção comum, comunhão de interesses e atuação conjunta das empresas no âmbito trabalhista.</p></dialog>
+<h3>Conferência societária</h3><p>Verificamos regime de bens, impedimentos de voto e hipóteses de justa causa. Examinamos os vínculos de administração de Willy e o limite de receita global do Simples.</p>
+<p>O veto estratégico e a autonomia formal precisam corresponder à prática. Avaliamos direção comum, comunhão de interesses e atuação conjunta das empresas no âmbito trabalhista.</p></dialog>
 <dialog id="contrato"><div class="eyebrow">Instrumentos propostos</div><h2>Uso das cabanas</h2>
 <h3>Entre WAC e operadora</h3><p>Identificar cada cabana, seus bens e as condições de devolução. Autorizar expressamente a locação por temporada a terceiros. A operadora arca com 100% dos custos, inclusive reparos estruturais.</p>
-<p>Separar conservação rotineira de obras que possam remunerar a proprietária. Se houver locação onerosa, conferir o limite do subaluguel por unidade e período antes de fixar diárias.</p>
+<p>Separar conservação rotineira de obras que possam remunerar a proprietária. Se houver locação onerosa, conferimos o limite do subaluguel por unidade e período antes de fixar diárias.</p>
 <h3>Entre operadora e cliente</h3><p>Para residência temporária de até 90 dias, registrar finalidade, entrada, saída, preço, cancelamentos e responsabilidades. Anexar inventário e estado de conservação dos móveis e utensílios.</p>
-<h3>Reservas de terceiros</h3><p>Formalizar preço da intermediação, papel do anfitrião, prazo de repasse, estornos e prestação de contas. Validar o Cadastur e a classificação da intermediação.</p></dialog>
+<h3>Reservas de terceiros</h3><p>Formalizar preço da intermediação, papel do anfitrião, prazo de repasse, estornos e prestação de contas. Verificamos o Cadastur e a classificação da intermediação.</p></dialog>
 <dialog id="tech"><div class="eyebrow">Atividades secundárias</div><h2>Tecnologia da plataforma</h2><div id="codes"></div><p>Usar os códigos correspondentes às atividades que a operadora efetivamente oferecer. Separar no faturamento as receitas de tecnologia das diárias e das comissões.</p></dialog>
 <dialog id="medicao"><div class="eyebrow">Memória de cálculo</div><h2>Crédito potencial da obra</h2>
 <div id="workMath"></div>
-<h3>Condições da estimativa</h3><p>Preço com tributos, obra integralmente elegível, serviços de construção no regime regular e redução de 50%. A incidência simulada usa CBS de 10,4% e IBS de 0,1% antes dessa redução. Conferir a data de cada medição na transição.</p>
+<h3>Condições da estimativa</h3><p>Preço com tributos, obra integralmente elegível, serviços de construção no regime regular e redução de 50%. A incidência simulada usa CBS de 10,4% e IBS de 0,1% antes dessa redução. Conferimos a data de cada medição na transição.</p>
 <h3>Controle do saldo</h3><p>O prazo de cinco anos começa no primeiro dia do período seguinte à apropriação de cada crédito. A WAC desconta o que já compensou e separa o saldo pedido em ressarcimento. </p>
-<p>Conferir a destinação econômica das cabanas no comodato, as notas em nome da WAC e a extinção do débito do fornecedor ou hipótese legal de dispensa.</p></dialog>
+<p>Analisamos a destinação econômica das cabanas no comodato, as notas em nome da WAC e a extinção do débito do fornecedor ou hipótese legal de dispensa.</p></dialog>
 <dialog id="memoria"><div class="eyebrow">Premissas financeiras</div><h2>Como ler a comparação</h2>
 <div id="math"></div>
-<h3>3,99% e 6% na primeira faixa</h3>
-<p>Até R$ 180 mil em receita acumulada em 12 meses, 33,5% do DAS de 6% correspondem ao ISS. A parcela equivale a 2,01 pontos percentuais. Retirá-la, se permitido, resulta em 3,99%. Não há redução automática de 4%. Os 4% do Anexo I referem-se ao comércio.</p>
-<p>Confirmar a opção pelo Simples, o uso do Anexo III em comodato e a segregação no PGDAS-D. A Cosit 359/2014 analisa sublocação. A operação proposta depende de confirmação própria.</p>
+<h3>DAS de 3,99% na locação sem serviços</h3>
+<p>Até R$ 180 mil em receita acumulada em 12 meses, 33,5% do DAS de 6% correspondem ao ISS. A parcela equivale a 2,01 pontos percentuais. Na simulação, excluímos essa parcela da receita de locação sem serviços e chegamos a 3,99%.</p>
+<p>Verificamos a opção pelo Simples, o uso do Anexo III em comodato e a segregação no PGDAS-D. A Cosit 359/2014 analisa sublocação. No comodato, analisamos o contrato e a operação efetiva separadamente.</p>
 <h3>Locação direta pela WAC</h3><p>Lucro presumido com base de 32% para IRPJ de 15% e CSLL de 9%, sem adicional ou outras receitas. Na temporada residencial de até 90 dias, o regime regular reduz em 40% a CBS de 10,4% e o IBS de 0,1%. A simulação parte da receita antes desses tributos, na fase de cobrança de 2027.</p>
-<h3>Comodato entre as empresas</h3><p>O cálculo assume R$ 0 de tributos na cessão. Verificar se há remuneração em obras e se as partes são relacionadas. Eventual tributação da cessão ou custo adicional da estrutura diminui a vantagem.</p>
+<h3>Comodato entre as empresas</h3><p>O cálculo assume R$ 0 de tributos na cessão. Analisamos se há remuneração em obras e se as partes são relacionadas. Eventual tributação da cessão ou custo adicional da estrutura diminui a vantagem.</p>
 <p>As contas mostram um mês típico, antes dos créditos. Não incluem comissões, hotelaria nem outras fontes de receita. O controle deslizante limita o teste a R$ 15 mil mensais em diárias constantes. A faixa real depende da receita total e das regras de início de atividade.</p></dialog>
 <dialog id="fontes"><div class="eyebrow">Material de apoio</div><h2>Fontes e premissas</h2>
 <p>Planejamento WAC 2027, versão 20, e estudo da plataforma de reservas em Goiás. Valores e enquadramentos são projeções para discussão. As referências externas abrem em nova aba e exigem conexão.</p><div id="references"><h3>Sociedade e comodato</h3><a target="_blank" rel="noopener noreferrer" href="https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm">Código Civil · arts. 49-A, 50, 977, 1.060 e 1.071–1.076</a><a target="_blank" rel="noopener noreferrer" href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm">CLT · art. 2º, §§ 2º e 3º</a><a target="_blank" rel="noopener noreferrer" href="https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm">Código Civil · arts. 425 e 565</a><a target="_blank" rel="noopener noreferrer" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm">LC 214, arts. 5 e 12</a><h3>Atividades e contratos</h3><a target="_blank" rel="noopener noreferrer" href="https://www.planalto.gov.br/ccivil_03/leis/l8245compilado.htm">Lei 8.245 · 21 e 48</a><a target="_blank" rel="noopener noreferrer" href="https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm">CC · 579–584</a><a target="_blank" rel="noopener noreferrer" href="https://ftp.ibge.gov.br/Informacoes_Gerais_e_Referencia/Classificacoes/CNAE/cnae2_2/cnae2_2_subclasses_20150609.pdf#page=408">IBGE · CNAE</a><a target="_blank" rel="noopener noreferrer" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm">LC 123 · 17 e 18</a><a target="_blank" rel="noopener noreferrer" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm">LC 116 · 9.01 e 9.02</a><h3>Obra e reforma do consumo</h3><a target="_blank" rel="noopener noreferrer" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm">LC 214 · arts. 39–40, 47–48, 53–55, 261, 269–270, 344 e 347</a><a target="_blank" rel="noopener noreferrer" href="https://legis.senado.gov.br/norma/44612226/publicacao/44616287">Senado · CBS</a><a target="_blank" rel="noopener noreferrer" href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/entenda/entenda-a-reforma-tributaria-do-consumo/">Receita · transição do IBS</a><h3>Comparativo mensal</h3><a target="_blank" rel="noopener noreferrer" href="https://www.planalto.gov.br/ccivil_03/leis/l9249.htm">Lei 9.249 · 3º, 15 e 20</a><a target="_blank" rel="noopener noreferrer" href="https://www.planalto.gov.br/ccivil_03/leis/l7689.htm">Lei 7.689 · 3º</a><a target="_blank" rel="noopener noreferrer" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm">LC 214 · 4º, 5º, 12, 253 e 281</a><a target="_blank" rel="noopener noreferrer" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm">LC 123 · Anexo III</a><a target="_blank" rel="noopener noreferrer" href="https://legis.senado.leg.br/norma/40180341/publicacao/40181117">Simples 2027</a><h3>Sede e ISS</h3><a target="_blank" rel="noopener noreferrer" href="https://www.anapolis.go.gov.br/wp-content/uploads/2026/03/CTRMA-2025-Consolidado.pdf">CTRM de Anápolis, Anexo XI</a><a target="_blank" rel="noopener noreferrer" href="https://pirenopolis.go.gov.br/servico/emitir-nota-fiscal-eletronica/">Pirenópolis, emissão de notas fiscais</a><a target="_blank" rel="noopener noreferrer" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm">LC 116, arts. 3 e 4, itens 9.02 e 10.05</a></div>
-<h3>Créditos da apresentação</h3><p>Sousa Silva Contabilidade · Willy · Goiás. Imagem ilustrativa gerada para esta apresentação. Fonte Manrope e gráficos Three.js com licenças incluídas na pasta.</p></dialog>
+<h3>Créditos da apresentação</h3><p>Sousa Silva Contabilidade · Willy · Goiás. Imagem ilustrativa gerada para esta apresentação. Fonte Manrope sob licença OFL.</p></dialog>
 </body></html>

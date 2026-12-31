@@ -15,15 +15,17 @@ const icon=k=>'<svg aria-hidden="true"><use href="#'+k+'"/></svg>';
 const names=['Desenvolvimento e licenciamento de programas de computador não customizáveis','Consultoria em tecnologia da informação','Suporte técnico, manutenção e outros serviços em tecnologia da informação','Tratamento de dados, provedores de serviços de aplicação e serviços de hospedagem na internet','Portais, provedores de conteúdo e serviços de informação na internet'];
 $('codes').innerHTML=['6203-1/00','6204-0/00','6209-1/00','6311-9/00','6319-4/00'].map((c,i)=>'<div><b>'+c+'</b>'+names[i]+'</div>').join('');
 const flows=[
- [['predio','WAC Patrimonial','Cede o uso por escrito'],['casa','Operadora','Define o preço da diária'],['key','Cliente','Recebe a chave da cabana'],['Contrato de temporada','O cliente pode alugar a cabana por dia, semana ou mês para residência temporária de até 90 dias. A operadora registra a finalidade da estadia e o inventário dos bens.'],['Receita integral na operadora','O cliente paga à operadora, que fica com 100% das diárias. A WAC não recebe repasse em dinheiro. A operadora assume todos os custos de operação e manutenção.']],
+ [['predio','WAC Patrimonial','Cede o uso sem cobrar aluguel'],['casa','Operadora','Define o preço e recebe 100%'],['key','Cliente','Paga à operadora e recebe a chave'],['Contrato de temporada','O cliente pode alugar a cabana por dia, semana ou mês para residência temporária de até 90 dias. A operadora registra a finalidade da estadia e o inventário dos bens.'],['Uma conta para cada empresa','A operadora paga a manutenção e todos os custos, sem repasse à WAC. Antes de assumir obras estruturais, fale conosco para avaliarmos o efeito no comodato.']],
  [['person','Cliente','Paga a reserva'],['doc','Plataforma','Separa sua comissão'],['moeda','Anfitrião','Recebe o repasse'],['Anfitrião como fornecedor','O dono do imóvel anunciado define o preço, aceita a reserva e responde pela locação. O contrato identifica o valor devido a ele.'],['Receita da plataforma','Se houver intermediação por conta alheia comprovada, a plataforma registra a comissão como receita própria e concilia o saldo devido ao anfitrião.']]
 ];
 function route(n){
  const f=flows[n];
+ $('operacao').querySelector('h2').textContent=n?'Como separar comissão e repasse':'A diária vai para a operadora';
+ $('flow').classList.toggle('cabins',!n);
  $('flow').innerHTML=f.slice(0,3).map(([i,t,p])=>'<div>'+icon(i)+'<h3>'+t+'</h3><p>'+p+'</p></div>').join(icon('arrow'));
  $('accounts').innerHTML=f.slice(3).map(([t,p])=>'<div><b>'+t+'</b><p>'+p+'</p></div>').join('');
 }
-let draw,withISS=false;
+
 function progress(el){el.style.setProperty('--pct',(el.value-el.min)/(el.max-el.min)*100+'%');el.setAttribute('aria-valuetext',money(+el.value,0))}
 function work(){
  const gross=+$('price').value,base=gross/1.0525,cbs=base*.052,ibs=base*.0005;
@@ -31,40 +33,58 @@ function work(){
  $('taxes').innerHTML='<b>CBS de 5,20% ('+money(cbs)+') e IBS de 0,05% ('+money(ibs)+').</b>';
  $('workMath').innerHTML='<p>'+money(gross)+' ÷ 1,0525 = '+money(base)+' de base. Sobre ela, a CBS representa '+money(cbs)+' e o IBS, '+money(ibs)+'. O total de '+money(cbs+ibs)+' usa valores antes do arredondamento.</p>';
 }
-function scenario(rev,full){
+function scenario(rev){
  const presumido=rev*.32*(.15+.09), consumo=rev*(.104+.001)*.60;
- const direct=presumido+consumo, op=rev*(full ? .06 : .0399);
+ const direct=presumido+consumo, op=rev*.0399;
  return {direct,op,gap:direct-op,net:rev-op,presumido,consumo};
 }
-function calculate(enter=false){
- const r=+$('sales').value,{direct,op,gap,net,presumido,consumo}=scenario(r,withISS);
- progress($('sales'));
- text('month',money(r,0));text('direct',money(direct));text('operator',money(op));
- text('saving',money(gap));text('less',br(gap/direct*100)+'% de redução');
- text('rateNote',withISS?'Com ISS no DAS, a operadora paga a alíquota integral da primeira faixa do Anexo III.':'Hipótese de locação sem serviços. A exclusão de 2,01 pontos de ISS depende de validação.');
- const rate=withISS?'6%':'3,99%';
- const rows=[['Receita das cabanas',money(r),money(r)],['Carga sobre a receita','13,98%',rate],['Tributos do mês',money(direct),money(op)],['Saldo após tributos',money(r-direct),money(net)]];
- $('cashrows').innerHTML=rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
- text('diff',money(gap));
- const alt=withISS ? .0399 : .06;
- $('cashrows').insertAdjacentHTML('beforeend','<tr class=alt><td>Alternativa a '+(withISS?'3,99%':'6%')+'</td><td>'+money(direct)+'</td><td>'+money(r*alt)+'</td></tr>');
- text('explanation','A operadora dispõe de '+money(net)+' para pagar equipe, fornecedores e manutenção. O lucro depende desses custos. A diferença considera R$ 0 em tributos na cessão, antes de usar os créditos da obra.');
- $('math').innerHTML='<p><b>'+money(r)+' em diárias.</b> Na locação direta, IRPJ e CSLL somam '+money(presumido)+' e IBS e CBS somam '+money(consumo)+'. Com DAS de '+rate+', a operadora recolhe '+money(op)+'. A diferença estimada é de '+money(gap)+' por mês.</p>';
- const el=$('stage');
- el.querySelector('.fallback div').style.height='100%';el.querySelector('.fallback div+div').style.height=(op/direct*100)+'%';
- el.setAttribute('role','img');el.setAttribute('aria-label','Tributos mensais da WAC na locação direta: '+money(direct)+'. Operadora: '+money(op));
- if(document.body.dataset.slide==='comparativo'){
-   if(draw===undefined)draw=montarGrafico(el)||null;
-   if(draw)draw(op/direct,enter,r/15000);
+function projection(direct,op){
+ const setup=2000, fee=400, months=12;
+ const costA=m=>direct*m, costB=m=>setup+(op+fee)*m;
+ const delta=Math.round((costA(months)-costB(months))*100)/100;
+ const cross=Array.from({length:months},(_,i)=>i+1).find(m=>costA(m)>=costB(m));
+ const fmt=v=>money(v,Number.isInteger(Math.round(v*100)/100)?0:2);
+ text('effect',delta<0?'Custo adicional no ano':delta===0?'Equilíbrio no ano':'Ganho estimado no ano');
+ text('gain',fmt(Math.abs(delta)));
+ $('gain').classList.toggle('loss',delta<0);
+ text('return',cross?'A economia cobre os custos adicionais no '+cross+'º mês.':'Neste cenário, o retorno leva mais de 12 meses.');
+ if(op+fee>=direct)text('return','A economia mensal fica abaixo da mensalidade contábil.');
+ text('costA',fmt(costA(12)));text('costB',fmt(costB(12)));
+ $('bridge').innerHTML='<b>'+fmt((direct-op)*12)+' de economia tributária</b> menos R$ 6.800 em honorários<br>R$ 2.000 de implantação + 12 mensalidades de R$ 400.';
+ const top=Math.max(costA(12),costB(12))*1.10;
+ const x=m=>28+m*45.5,y=v=>165-146*v/top;
+ let plot='';
+ for(let m=0;m<=12;m++){
+   plot+='<path d="M'+x(m)+' 15V165" stroke="#ffffff19"/><text x="'+x(m)+'" y="190" text-anchor="middle">'+(m||'Início')+'</text>';
  }
+ for(const [cost,color] of [[costA,'#ff8983'],[costB,'#65e2b0']]){
+   plot+='<path d="M28 '+y(cost(0))+'L574 '+y(cost(12))+'" fill="none" stroke="'+color+'" stroke-width="3.6"/>';
+   for(let m=0;m<=12;m++)plot+='<circle cx="'+x(m)+'" cy="'+y(cost(m))+'" r="4" fill="'+color+'"><title>'+ (m?'Mês '+m:'Início')+' · '+fmt(cost(m))+'</title></circle>';
+ }
+ if(cross)plot+='<path d="M'+x(cross)+' 21V165" stroke="#e9c27a" stroke-dasharray="4 4"/><text x="'+x(cross)+'" y="14" text-anchor="middle" style="fill:#e9c27a">'+cross+'º mês</text>';
+ $('curve').innerHTML=plot;
+ $('curve').setAttribute('aria-label','Custos acumulados em 12 meses. WAC '+fmt(costA(12))+'. Operadora com honorários '+fmt(costB(12))+'. '+$('return').textContent);
+ const rows=[['Receita de diárias',12*+$('sales').value,12*+$('sales').value],['Tributos',costA(12),op*12],['Implantação',0,setup],['Contabilidade adicional',0,12*fee],['Saldo após esses custos',12*+$('sales').value-costA(12),12*+$('sales').value-costB(12)]];
+ $('cashrows').innerHTML=rows.map(([label,a,b])=>'<tr><td>'+label+'</td><td>'+fmt(a)+'</td><td>'+fmt(b)+'</td></tr>').join('');
+ text('diff',fmt(delta));
+ text('explanation','A cada mês, a diferença de tributos é de '+fmt(direct-op)+'. Após a mensalidade contábil, o efeito no caixa é de '+fmt(direct-op-fee)+' por mês. A implantação é paga uma única vez. Equipe, manutenção e outros custos operacionais ficam fora da conta.');
+}
+function calculate(){
+ const r=+$('sales').value,{direct,op,gap,presumido,consumo}=scenario(r);
+ progress($('sales'));text('month',money(r,0));
+ const rate='3,99%';
+ text('direct',money(direct));text('operator',money(op));text('saving',money(gap));
+ text('chosen',money(r,0)+' por mês em diárias · WAC a 13,98% · Operadora a '+rate+' · Sem créditos da obra.');
+ projection(direct,op);
+ $('math').innerHTML='<p><b>'+money(r)+' em diárias.</b> Na locação direta, IRPJ e CSLL somam '+money(presumido)+' e IBS e CBS somam '+money(consumo)+'. Com DAS de '+rate+', a operadora recolhe '+money(op)+'. A diferença estimada é de '+money(gap)+' por mês.</p>';
 }
 function choose(id,n){
  Array.from($(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)));
- if(id==='routes')route(n);else{withISS=!!n;calculate()}
+ route(n);
 }
-for(const id of ['routes','rates'])Array.from($(id).children).forEach((b,i)=>b.onclick=()=>choose(id,i));
+for(const id of ['routes'])Array.from($(id).children).forEach((b,i)=>b.onclick=()=>choose(id,i));
 $('sales').oninput=()=>calculate();$('price').oninput=work;
-all('[data-reset]').forEach(b=>b.onclick=()=>{let el=$(b.dataset.reset);el.value=el.defaultValue;if(el.id==='sales')choose('rates',0);else work()});
+all('[data-reset]').forEach(b=>b.onclick=()=>{let el=$(b.dataset.reset);el.value=el.defaultValue;if(el.id==='sales')calculate();else work()});
 all('dialog').forEach(d=>{
  d.insertAdjacentHTML('afterbegin','<button class="close" aria-label="Fechar">'+icon('close')+'</button>');
  d.querySelector('button.close').onclick=()=>d.close();
@@ -77,6 +97,7 @@ const full=$('full');
 full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{full.title='Use F11 para entrar em tela cheia';full.setAttribute('aria-label',full.title);full.textContent='F11'}};
 document.addEventListener('fullscreenchange',()=>{full.setAttribute('aria-pressed',!!document.fullscreenElement);full.title=document.fullscreenElement?'Sair da tela cheia':'Tela cheia (F)';full.setAttribute('aria-label',full.title)});
 all('[data-go]').forEach(b=>b.onclick=()=>{if($('indice').open)$('indice').close();showSlide(b.dataset.go)});
+document.querySelector('.proposal a').onclick=()=>{$('sales').value=$('sales').defaultValue;calculate()};
 count();route(0);work();calculate();
 
 // Adaptado da navegação do painel Dryfit.

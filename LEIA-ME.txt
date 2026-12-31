@@ -14,13 +14,11 @@ Os marcadores da reunião e os valores escolhidos valem só durante a sessão e 
 
 SIMULAR
 Em Obra, altere o custo com tributos para atualizar base, IBS e CBS.
-Em Comparativo, altere a receita mensal e escolha o DAS de 3,99% ou de 6%.
-A tela Caixa acompanha as opções do Comparativo. Restaurar simulação recupera os valores da V20.
+Em Simulação, altere a receita mensal para comparar WAC no Lucro Presumido e operadora no Simples a 3,99%.
+A tela Caixa acompanha as opções da Simulação. Restaurar simulação recupera os valores da V20.
 O plano usa comodato sem repasse em dinheiro. As referências de ISS municipal aparecem como apoio à escolha da sede.
 Em Fontes e premissas, consulte os links e as hipóteses da apresentação.
 
 RECURSOS
 Conteúdo de referência: plano WAC 2027 V20 e comparativo de sedes do estudo local de Goiás.
-Navegação, teclado, geometria dos gráficos, paleta, fonte Manrope e Three.js adaptados da apresentação local Dryfit. Licenças em Manrope-OFL.txt e THREE-LICENSE.txt.
-A imagem da cabana é ilustrativa e foi criada especificamente para a capa.
-
+O gráfico acumula tributos e honorários desde a implantação. As estimativas usam 12 meses de receita constante, sem créditos da obra. A identidade visual usa a imagem ilustrativa das cabanas e a marca da Sousa Silva. Fonte Manrope sob a licença Manrope-OFL.txt.
