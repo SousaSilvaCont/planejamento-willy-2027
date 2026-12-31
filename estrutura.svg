@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+<defs>
+<linearGradient id="teal" x2=".85" y2="1"><stop stop-color="#41787a"/><stop offset="1" stop-color="#0d2d38"/></linearGradient>
+<linearGradient id="metal" x2="1" y2=".25"><stop stop-color="#926634"/><stop offset=".47" stop-color="#ffe7ae"/><stop offset="1" stop-color="#bb8d49"/></linearGradient>
+<linearGradient id="ink" x2="1" y2="1"><stop stop-color="#214a53"/><stop offset="1" stop-color="#081e29"/></linearGradient>
+<g id="tier">
+<path d="M70 290L300 169L530 290L300 411Z M153 290L300 367L447 290L300 213Z" fill-rule="evenodd" fill="url(#teal)" stroke="#83aeaa" stroke-width="1.3"/>
+<path d="M70 290V314L300 435V411Z" fill="#214b54"/>
+<path d="M530 290V314L300 435V411Z" fill="#102832"/>
+<path d="M153 290L300 213L447 290L424 302L300 237L176 302Z" fill="url(#ink)"/>
+<path d="M70 290L300 411L530 290" stroke="#99b8b0"/>
+</g></defs>
+<g stroke="#b2cec3" stroke-width=".75" opacity=".26">
+<path d="M-60 116L660 494M-60 494L660 116M300 8V593M70 122V486M530 122V486"/>
+<path d="M70 164L300 43L530 164V438L300 559L70 438Z" stroke-dasharray="4 6"/>
+<circle cx="300" cy="301" r="252"/></g>
+<use href="#tier" y="115"/>
+<use href="#tier" y="4"/>
+<g transform="translate(0 -107)">
+<path d="M70 290L300 169L530 290L300 411Z M153 290L300 367L447 290L300 213Z" fill-rule="evenodd" fill="url(#metal)" stroke="#ffebbd"/>
+<path d="M70 290V310L300 431V411Z" fill="#a77c43"/>
+<path d="M530 290V310L300 431V411Z" fill="#70502f"/>
+<path d="M153 290L300 213L447 290L428 300L300 233L172 300Z" fill="#785831"/>
+<path d="M70 290L300 411L530 290" stroke="#fff1cb" stroke-width="1.8"/>
+</g></svg>

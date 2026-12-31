@@ -31,7 +31,7 @@ footer{height:var(--foot);border-top:1px solid var(--edge);border-bottom:0;font-
 main{position:relative;isolation:isolate}section{min-height:calc(100dvh - var(--top) - var(--foot));display:flex;flex-direction:column;justify-content:center;padding:clamp(26px,4.8vh,68px) var(--pad);position:relative;background:radial-gradient(ellipse at 80% 42%,#112f4d 0,transparent 65%),#06162c}
 [hidden]{display:none!important}section.on{animation:appear .42s ease-out both}@keyframes appear{0%{opacity:.32;transform:translateY(7px)}100%{opacity:1;transform:none}}
 #inicio{background:#06152b;isolation:isolate;overflow:hidden;padding-left:7.3%;padding-right:3%}#inicio:before,#inicio:after{content:'';position:absolute;inset:0;z-index:-1}
-#inicio:before{background:url(fundo-sousa-silva.svg) 57% 44%/cover no-repeat}
+#inicio:before{background:url(estrutura.svg) 57% 44%/cover no-repeat}
 #inicio:after{background:linear-gradient(90deg,#05152bf9 0%,#05152be6 21%,#05152b94 41%,#05152b09 68%),linear-gradient(0deg,#04112698,transparent 29%)}
 .hero{position:relative;padding-bottom:1vh}.eyebrow,small,.ends,th,.eyebrow em{font-size:.76em;letter-spacing:.14em;font-weight:800;text-transform:uppercase;color:var(--gold)}.eyebrow:before{content:'';height:2px;width:3.1em;background:var(--gold);margin-right:1.1em}.eyebrow em{font-size:1em;font-style:normal;margin:0 .95em;color:#ac9265}
 .hero .eyebrow{font-size:clamp(12px,1.04vw,19px);letter-spacing:.19em}
@@ -108,7 +108,7 @@ dialog{position:fixed;inset:0;margin:auto;padding:clamp(28px,3.3vw,65px);max-hei
 
 /* Identidade institucional Sousa Silva: capa e moldura; conteúdo e simuladores preservados. */
 #inicio {background:#102B36}
-#inicio:before {background-image:url('fundo-sousa-silva.svg');background-position:right center;background-size:cover;background-repeat:no-repeat;}
+#inicio:before {background-image:url('estrutura.svg');background-position:right center;background-size:cover;background-repeat:no-repeat;}
 #inicio:after {background:linear-gradient(90deg,#102B36 0%,#102B36 22%,#102B36ef 37%,#102B3688 49%,transparent 68%),linear-gradient(0deg,#0B202933,transparent 32%);}
 #inicio .hero .eyebrow,#inicio .hero h1 span,#inicio .metrics svg{color:#C6A36A}
 #inicio .hero>p,#inicio .metrics small{color:#DFE5E4}
@@ -148,7 +148,7 @@ header,footer{background:#0B2029}
  #inicio .metrics small{letter-spacing:.05em;font-size:.72em}
 }
 
-#inicio:before{background-image:url(cabanas.webp);background-position:62% center;background-size:cover}
+#inicio:before{background-image:url(estrutura.svg);background-position:62% center;background-size:cover}
 #inicio:after{background:linear-gradient(90deg,#081f29 0%,#081f29ef 24%,#081f29be 41%,#081f2911 70%),linear-gradient(0deg,#081f2960,transparent 40%)}
 #inicio h1{font-size:min(5.4vw,9vh);margin:.38em 0 .32em}
 #inicio .hero>p{max-width:39vw;font-size:clamp(17px,1.45vw,28px)}
@@ -175,3 +175,23 @@ header,footer{background:#0B2029}
 @media(min-width:711px) and (max-width:999px){.inputs .monthly{grid-column:2;margin:0}}
 @media(max-width:710px){.monthly{margin:1em 0 0}}
 .legend span:before{display:none}.legend b{margin-left:0}#return{color:var(--gold)}#bridge{text-align:center}
+
+#inicio{background:radial-gradient(ellipse at 75% 45%,#194550 0%,#102e39 34%,#0b212b 78%);color:#fcf9f1}
+#inicio:before{inset:0 3% 0 auto;width:49%;height:100%;background:url(estrutura.svg) center/contain no-repeat;opacity:1}
+#inicio:after{background:none}
+#inicio .hero h1{font-size:min(6.2vw,10vh);margin:.26em 0 .31em;letter-spacing:-.052em}
+#inicio .hero .eyebrow,#inicio .hero h1 span{color:#e3c084}
+#inicio .proposal{margin-top:3vh;padding-top:2.5vh;width:42vw}
+#inicio .proposal strong{font-size:min(3.8vw,6.6vh)}
+#inicio .hero>p{max-width:42vw;width:30em}
+#inicio .proposal p{max-width:48ch}
+#inicio .proposal a{margin-top:.75em}
+@media(max-width:710px){
+ #inicio{justify-content:flex-end;padding:190px 6.5% 32px;min-height:calc(100svh - var(--top) - var(--foot));background:radial-gradient(ellipse at 67% 10%,#184650,#0b212b 55%)}
+ #inicio:before{inset:0 0 auto;width:100%;height:clamp(184px,25svh,260px);background-position:center}
+ #inicio .hero h1{font-size:min(10.5vw,54px)}
+ #inicio .hero>p,#inicio .proposal{width:100%;max-width:100%}
+ #inicio .proposal strong{font-size:34px}
+ #inicio .proposal{margin-top:16px;padding-top:14px}
+ #inicio .hero{margin-top:max(0px,calc(25svh - 180px))}
+}
