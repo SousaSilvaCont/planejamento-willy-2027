@@ -16,11 +16,11 @@ const names=['Desenvolvimento e licenciamento de programas de computador não cu
 $('codes').innerHTML=['6203-1/00','6204-0/00','6209-1/00','6311-9/00','6319-4/00'].map((c,i)=>'<div><b>'+c+'</b>'+names[i]+'</div>').join('');
 const flows=[
  [['predio','WAC Patrimonial','Cede o uso sem cobrar aluguel'],['casa','Operadora','Define o preço e recebe 100%'],['key','Cliente','Paga à operadora e recebe a chave'],['Contrato de temporada','O cliente pode alugar a cabana por dia, semana ou mês para residência temporária de até 90 dias. A operadora registra a finalidade da estadia e o inventário dos bens.'],['Uma conta para cada empresa','A operadora paga a manutenção e todos os custos, sem repasse à WAC.']],
- [['person','Viajante','Reserva e paga pelo aplicativo'],['doc','App da startup','Retém a comissão da operadora'],['moeda','Anfitrião','Recebe o saldo da reserva'],['Cadastro obrigatório no Cadastur','O anfitrião anuncia o imóvel, define o preço e aceita a reserva. A operadora mantém o Cadastur ativo para intermediar as reservas pelo aplicativo.'],['Comissão e repasse','A operadora emite a nota fiscal da comissão no próprio CNPJ e paga o DAS sobre essa receita. O saldo da reserva é repassado ao anfitrião.']]
+ [['person','Viajante','Reserva e paga pelo aplicativo'],['doc','App da startup','Retém a comissão da operadora'],['moeda','Anfitrião','Recebe o saldo da reserva'],['Cadastro obrigatório no Cadastur','O anfitrião anuncia o imóvel, define o preço e aceita a reserva. A operadora mantém o Cadastur ativo para intermediar as reservas pelo aplicativo.'],['Comissão e repasse','A startup emite a nota fiscal de intermediação sobre a comissão. O DAS incide sobre essa receita. O saldo da reserva é repassado ao anfitrião.']]
 ];
 function route(n){
  const f=flows[n];
- $('operacao').querySelector('h2').textContent=n?'O aplicativo ganha uma comissão por reserva':'A diária vai para a operadora';
+ $('operacao').querySelector('h2').textContent=n?'A startup intermedeia hospedagens':'A diária vai para a operadora';
  $('flow').classList.toggle('cabins',!n);
  $('flow').innerHTML=f.slice(0,3).map(([i,t,p])=>'<div>'+icon(i)+'<h3>'+t+'</h3><p>'+p+'</p></div>').join(icon('arrow'));
  $('accounts').innerHTML=f.slice(3).map(([t,p])=>'<div><b>'+t+'</b><p>'+p+'</p></div>').join('');
