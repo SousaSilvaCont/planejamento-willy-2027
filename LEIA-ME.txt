@@ -20,9 +20,9 @@ Em Obra, altere o custo com tributos para atualizar base, IBS e CBS.
 Em Processos, veja os serviços da abertura e da contabilidade mensal.
 Em Simulação, altere a receita mensal para comparar WAC no Lucro Presumido e operadora no Simples a 3,99%.
 A tela Caixa acompanha as opções da Simulação. Restaurar simulação recupera os valores da V20.
-O plano usa comodato sem repasse em dinheiro. As referências de ISS municipal aparecem como apoio à escolha da sede.
+O plano usa comodato sem repasse em dinheiro. A simulação considera locação direta sem serviços e usa Anápolis como referência municipal.
 Em Fontes e premissas, consulte os links e as hipóteses da apresentação.
 
 RECURSOS
-Conteúdo de referência: plano WAC 2027 V20 e comparativo de sedes do estudo local de Goiás.
+Conteúdo de referência: plano WAC 2027 V20.
 O gráfico compara os tributos acumulados da WAC e da operadora. A área entre as linhas mostra a economia. Caixa desconta a abertura e as mensalidades. As estimativas usam 12 meses de receita constante, sem créditos da obra. A identidade visual usa a composição vetorial e a marca da Sousa Silva. Fonte Manrope sob a licença Manrope-OFL.txt.

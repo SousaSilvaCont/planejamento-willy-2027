@@ -16,11 +16,11 @@ const names=['Desenvolvimento e licenciamento de programas de computador não cu
 $('codes').innerHTML=['6203-1/00','6204-0/00','6209-1/00','6311-9/00','6319-4/00'].map((c,i)=>'<div><b>'+c+'</b>'+names[i]+'</div>').join('');
 const flows=[
  [['predio','WAC Patrimonial','Cede o uso sem cobrar aluguel'],['casa','Operadora','Define o preço e recebe 100%'],['key','Cliente','Paga à operadora e recebe a chave'],['Contrato de temporada','O cliente pode alugar a cabana por dia, semana ou mês para residência temporária de até 90 dias. A operadora registra a finalidade da estadia e o inventário dos bens.'],['Uma conta para cada empresa','A operadora paga a manutenção e todos os custos, sem repasse à WAC.']],
- [['person','Cliente','Paga a reserva'],['doc','Plataforma','Separa sua comissão'],['moeda','Hotel ou anfitrião','Recebe o repasse'],['Hospedagem do parceiro','O hotel ou anfitrião define o preço, aceita a reserva e presta a hospedagem. O contrato fixa a comissão da plataforma.'],['Receita da plataforma','A plataforma paga o DAS sobre a comissão. A cada reserva, separamos a receita própria do valor a repassar ao parceiro.']]
+ [['person','Cliente','Paga a reserva'],['doc','Plataforma','Separa sua comissão'],['moeda','Hotel ou anfitrião','Recebe o repasse'],['Cadastro obrigatório no Cadastur','A operadora mantém o Cadastur ativo como agência de turismo. O hotel presta a hospedagem e recebe o valor da reserva descontada a comissão.'],['Nota fiscal e contabilidade','A Sousa Silva emite a nota da comissão em nome da operadora, faz a contabilidade e concilia os repasses. Apuramos o DAS sobre a comissão.']]
 ];
 function route(n){
  const f=flows[n];
- $('operacao').querySelector('h2').textContent=n?'Como separar comissão e repasse':'A diária vai para a operadora';
+ $('operacao').querySelector('h2').textContent=n?'A comissão é a receita da operadora':'A diária vai para a operadora';
  $('flow').classList.toggle('cabins',!n);
  $('flow').innerHTML=f.slice(0,3).map(([i,t,p])=>'<div>'+icon(i)+'<h3>'+t+'</h3><p>'+p+'</p></div>').join(icon('arrow'));
  $('accounts').innerHTML=f.slice(3).map(([t,p])=>'<div><b>'+t+'</b><p>'+p+'</p></div>').join('');
