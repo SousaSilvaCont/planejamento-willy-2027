@@ -15,8 +15,8 @@ const icon=k=>'<svg aria-hidden="true"><use href="#'+k+'"/></svg>';
 const names=['Desenvolvimento e licenciamento de programas de computador não customizáveis','Consultoria em tecnologia da informação','Suporte técnico, manutenção e outros serviços em tecnologia da informação','Tratamento de dados, provedores de serviços de aplicação e serviços de hospedagem na internet','Portais, provedores de conteúdo e serviços de informação na internet'];
 $('codes').innerHTML=['6203-1/00','6204-0/00','6209-1/00','6311-9/00','6319-4/00'].map((c,i)=>'<div><b>'+c+'</b>'+names[i]+'</div>').join('');
 const flows=[
- [['predio','WAC Patrimonial','Cede o uso sem cobrar aluguel'],['casa','Operadora','Define o preço e recebe 100%'],['key','Cliente','Paga à operadora e recebe a chave'],['Contrato de temporada','O cliente pode alugar a cabana por dia, semana ou mês para residência temporária de até 90 dias. A operadora registra a finalidade da estadia e o inventário dos bens.'],['Uma conta para cada empresa','A operadora paga a manutenção e todos os custos, sem repasse à WAC. Antes de assumir obras estruturais, fale conosco para avaliarmos o efeito no comodato.']],
- [['person','Cliente','Paga a reserva'],['doc','Plataforma','Separa sua comissão'],['moeda','Anfitrião','Recebe o repasse'],['Anfitrião como fornecedor','O dono do imóvel anunciado define o preço, aceita a reserva e responde pela locação. O contrato identifica o valor devido a ele.'],['Receita da plataforma','Se houver intermediação por conta alheia comprovada, a plataforma registra a comissão como receita própria e concilia o saldo devido ao anfitrião.']]
+ [['predio','WAC Patrimonial','Cede o uso sem cobrar aluguel'],['casa','Operadora','Define o preço e recebe 100%'],['key','Cliente','Paga à operadora e recebe a chave'],['Contrato de temporada','O cliente pode alugar a cabana por dia, semana ou mês para residência temporária de até 90 dias. A operadora registra a finalidade da estadia e o inventário dos bens.'],['Uma conta para cada empresa','A operadora paga a manutenção e todos os custos, sem repasse à WAC.']],
+ [['person','Cliente','Paga a reserva'],['doc','Plataforma','Separa sua comissão'],['moeda','Hotel ou anfitrião','Recebe o repasse'],['Hospedagem do parceiro','O hotel ou anfitrião define o preço, aceita a reserva e presta a hospedagem. O contrato fixa a comissão da plataforma.'],['Receita da plataforma','A plataforma paga o DAS sobre a comissão. A cada reserva, separamos a receita própria do valor a repassar ao parceiro.']]
 ];
 function route(n){
  const f=flows[n];
@@ -29,7 +29,7 @@ function route(n){
 function progress(el){el.style.setProperty('--pct',(el.value-el.min)/(el.max-el.min)*100+'%');el.setAttribute('aria-valuetext',money(+el.value,0))}
 function work(){
  const gross=+$('price').value,base=gross/1.0525,cbs=base*.052,ibs=base*.0005;
- progress($('price'));text('workPrice',money(gross,0));text('credit',money(cbs+ibs));text('base','Base sem IBS e CBS: '+money(base)+'. A WAC precisa comprovar cada parcela da obra.');
+ progress($('price'));text('workPrice',money(gross,0));text('credit',money(cbs+ibs));
  $('taxes').innerHTML='<b>CBS de 5,20% ('+money(cbs)+') e IBS de 0,05% ('+money(ibs)+').</b>';
  $('workMath').innerHTML='<p>'+money(gross)+' ÷ 1,0525 = '+money(base)+' de base. Sobre ela, a CBS representa '+money(cbs)+' e o IBS, '+money(ibs)+'. O total de '+money(cbs+ibs)+' usa valores antes do arredondamento.</p>';
 }
@@ -50,16 +50,24 @@ function projection(direct,op){
  text('return',cross?'A economia cobre os custos adicionais no '+cross+'º mês.':'Neste cenário, o retorno leva mais de 12 meses.');
  if(op+fee>=direct)text('return','A economia mensal fica abaixo da mensalidade contábil.');
  text('costA',fmt(direct*12));text('costB',fmt(op*12));
- const x=m=>28+m*45.5,y=m=>165-126*m/12;
- let plot='<defs><linearGradient id="areaGain" x2="0" y2="1"><stop stop-color="#65e2b0" stop-opacity=".28"/><stop offset="1" stop-color="#65e2b0" stop-opacity=".02"/></linearGradient></defs><path d="M28 165L574 39V165Z" fill="url(#areaGain)"/><path d="M28 165L574 39" stroke="#65e2b0" stroke-width="3.6"/>';
+ const reduction=br(100*(direct-op)/direct)+'%';
+ text('reduction',reduction);
+ const x=m=>28+m*45.5,y=(v,m)=>165-130*(v/direct)*(m/12);
+ let plot='<path d="M28 165L574 35V'+y(op,12)+'Z" fill="#65e2b0" opacity=".17"/>';
  for(let m=0;m<=12;m++){
-   const label=fmt(saving(m));
-   plot+='<path d="M'+x(m)+' 35V165" stroke="#ffffff19"/><text x="'+x(m)+'" y="190" text-anchor="middle">'+(m||'Início')+'</text>';
-   plot+='<circle cx="'+x(m)+'" cy="'+y(m)+'" r="4" fill="#65e2b0"><title>'+ (m?'Mês '+m:'Início')+' · '+label+'</title></circle>';
-   if(m && m%3===0)plot+='<text x="'+x(m)+'" y="'+(y(m)-14)+'" text-anchor="'+(m===12?'end':'middle')+'" style="fill:#95f0ca">'+label+'</text>';
+   plot+='<path d="M'+x(m)+' 33V165" stroke="#ffffff19"/><text x="'+x(m)+'" y="190" text-anchor="middle">'+(m||'Início')+'</text>';
  }
+ for(const [name,v,color] of [['WAC',direct,'#ff9188'],['Operadora',op,'#65e2b0']]){
+   plot+='<path d="M28 165L574 '+y(v,12)+'" fill="none" stroke="'+color+'" stroke-width="3.5"/>';
+   for(let m=1;m<=12;m++){
+     const label=fmt(v*m);
+     plot+='<circle cx="'+x(m)+'" cy="'+y(v,m)+'" r="3.7" fill="'+color+'"><title>'+name+' · Mês '+m+' · '+label+'</title></circle>';
+     if(m===6||m===12)plot+='<text x="'+x(m)+'" y="'+(y(v,m)-(m===6 && v===direct?21:13))+'" text-anchor="'+(m===12?'end':'middle')+'" style="fill:'+color+'">'+label+'</text>';
+   }
+ }
+ plot+='<path d="M465 65V131M459 71L465 65L471 71M459 125L465 131L471 125" stroke="#96f2cc" stroke-width="2.1" fill="none"/><text x="451" y="107" text-anchor="end" style="fill:#b5ffdd;font-weight:800">Economia</text>';
  $('curve').innerHTML=plot;
- $('curve').setAttribute('aria-label','Economia tributária acumulada de '+fmt(saving(1))+' por mês até '+fmt(saving(12))+' em 12 meses.');
+ $('curve').setAttribute('aria-label','Tributos em 12 meses. WAC em locação própria '+fmt(direct*12)+'. Operadora '+fmt(op*12)+'. Redução de '+reduction+'.');
  const rows=[['Receita de diárias',12*+$('sales').value,12*+$('sales').value],['Tributos',costA(12),op*12],['Abertura da empresa',0,setup],['Contabilidade · 12 × R$ 400',0,12*fee],['Saldo após esses custos',12*+$('sales').value-costA(12),12*+$('sales').value-costB(12)]];
  $('cashrows').innerHTML=rows.map(([label,a,b])=>'<tr><td>'+label+'</td><td>'+fmt(a)+'</td><td>'+fmt(b)+'</td></tr>').join('');
  text('diff',fmt(Math.abs(delta)));
@@ -93,7 +101,7 @@ const full=$('full');
 full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{full.title='Use F11 para entrar em tela cheia';full.setAttribute('aria-label',full.title);full.textContent='F11'}};
 document.addEventListener('fullscreenchange',()=>{full.setAttribute('aria-pressed',!!document.fullscreenElement);full.title=document.fullscreenElement?'Sair da tela cheia':'Tela cheia (F)';full.setAttribute('aria-label',full.title)});
 all('[data-go]').forEach(b=>b.onclick=()=>{if($('indice').open)$('indice').close();showSlide(b.dataset.go)});
-document.querySelector('.proposal a').onclick=()=>{$('sales').value=$('sales').defaultValue;calculate()};
+document.querySelector('.coverResult a').onclick=()=>{$('sales').value=$('sales').defaultValue;calculate()};
 count();route(0);work();calculate();
 
 // Adaptado da navegação do painel Dryfit.

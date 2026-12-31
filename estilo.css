@@ -195,3 +195,66 @@ header,footer{background:#0B2029}
  #inicio .proposal{margin-top:16px;padding-top:14px}
  #inicio .hero{margin-top:max(0px,calc(25svh - 180px))}
 }
+
+/* Apresentação comercial */
+#inicio{display:grid;grid-template-columns:1.07fr 1fr;gap:4vw;align-items:center;padding:3vh 7vw;background:radial-gradient(ellipse at 75% 45%,#1c4951 0%,#102f39 33%,#091f29 76%)}
+#inicio[hidden]{display:none}
+#inicio:before{opacity:.042;transform:rotate(12deg) scale(1.75);right:2%}
+#inicio .hero{margin:0;padding:0}
+#inicio .hero:before{display:none}
+#inicio h1{color:#fff9eb}
+#inicio .proposal{width:100%;border-color:#d7b97980}
+#inicio .fee{font-size:1.04em;color:#ecdfc5;margin-top:.32em}
+.coverResult{text-align:center;display:grid;justify-items:center;gap:1.05em}
+.dial{position:relative;width:min(34vw,49vh);aspect-ratio:1;display:grid;place-items:center;container-type:inline-size}
+.dial svg{position:absolute;width:100%;height:100%;stroke-linecap:butt}
+.dial strong{display:block;color:#fff2cf;letter-spacing:-.06em;font-size:14.1cqw;line-height:1.16;margin:1.7cqw 0 1cqw}
+.dial small{font-size:3.35cqw;letter-spacing:.13em}
+.dial p{font-size:4.25cqw;color:#f0f4eb}
+.dial b{font-size:6.1cqw;display:block;color:#80ebc1;margin-top:2cqw}
+.coverResult>p{color:#e0ebea;line-height:1.5}
+.coverResult a{color:#f1cb87;font-weight:800;display:flex;align-items:center;gap:.6em;text-decoration:none;border-bottom:1px solid #f1cb8766;padding-bottom:.25em}
+.coverResult a:hover{color:white}
+#comparativo .annual{padding:1em 1.6em;background:linear-gradient(130deg,#10303b,#0b2032)}
+#comparativo .outcome>div{display:flex;align-items:center;gap:1.2em}
+#comparativo .outcome span{max-width:13ch;font-weight:700;line-height:1.28;color:#e4fff3}
+#gain{font-size:clamp(35px,min(4vw,6.6vh),80px);font-weight:800;letter-spacing:-.055em;white-space:nowrap}
+#comparativo .legend span:before{display:inline-block;border-radius:2px;width:1em;height:.27em;vertical-align:middle}
+#comparativo .legend{margin-top:.7em;padding-top:.7em}
+#bridge{display:flex;justify-content:space-between;align-items:center;padding-top:.6em;border-top:1px solid #8dc5ac4d;color:#e1efe8;font-weight:700;font-size:1em}
+#bridge b{color:#79edbc;font-size:1.7em;line-height:1.1}
+#curve{max-height:24vh}
+@media(max-width:999px){#inicio .hero h1{font-size:6.4vw}#inicio .hero>p{font-size:16px}#inicio .proposal strong{font-size:32px}.dial{width:38vw}}
+@media(max-width:710px){
+ #inicio{display:flex;justify-content:center;padding:23px 6%;gap:16px}
+ #inicio .hero{display:contents}
+ #inicio .hero h1{font-size:8.5vw;margin:0;text-align:center}
+ #inicio h1 br{display:none}
+ #inicio h1 br+span{color:var(--gold)}
+ #inicio .hero>p{display:none}
+ #inicio .proposal{order:4;text-align:center;margin:0;padding-top:12px}
+ #inicio .proposal strong{font-size:27px}
+ .coverResult{gap:9px;font-size:14px}
+ .dial{width:min(64vw,32svh);min-width:216px}
+ #inicio:before{width:100%;height:100%}
+ #comparativo .annual{padding:14px 12px}
+ #comparativo .outcome>div{gap:.65em;flex-wrap:wrap}
+ #comparativo .outcome span{font-size:13px;max-width:none}
+ #gain{font-size:33px}
+ #curve{max-height:none}
+ #bridge b{font-size:1.48em}
+ #comparativo .sim{display:flex;flex-direction:column;align-items:stretch}
+ #comparativo .inputs{display:contents}
+ #comparativo .annual{order:1}
+ #comparativo .monthly{order:2}
+ #comparativo .reset{order:3}
+}
+
+@media(max-width:710px){
+ #comparativo .sim{gap:5px}
+ #comparativo .big{margin:0}
+ #comparativo .annual{margin-top:14px}
+ #comparativo h2{margin-bottom:.55em}
+ #comparativo #sales{margin:0}
+ #curve text{font-size:18px}
+}
